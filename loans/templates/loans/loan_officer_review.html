@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Officer Review | SACCO</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #263445;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        h1 {
+            color: #17365d;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #687386;
+            margin-bottom: 30px;
+        }
+
+        .section {
+            margin-bottom: 28px;
+        }
+
+        h2 {
+            font-size: 18px;
+            color: #17365d;
+            margin-bottom: 18px;
+            border-bottom: 1px solid #e8edf2;
+            padding-bottom: 10px;
+        }
+
+        .detail {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 13px 0;
+            border-bottom: 1px solid #f0f2f5;
+        }
+
+        .detail span:first-child {
+            color: #687386;
+        }
+
+        .detail span:last-child {
+            font-weight: bold;
+            text-align: right;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd3dc;
+            border-radius: 6px;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        button {
+            flex: 1;
+            padding: 13px;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .approve {
+            background: #198754;
+        }
+
+        .reject {
+            background: #dc3545;
+        }
+
+        .approve:hover {
+            background: #146c43;
+        }
+
+        .reject:hover {
+            background: #bb2d3b;
+        }
+
+        .note {
+            background: #fff3cd;
+            color: #856404;
+            padding: 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        @media (max-width: 550px) {
+            .detail {
+                flex-direction: column;
+                gap: 6px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Loan Application Review</h1>
+
+    <p class="subtitle">
+        Review the application and record your decision.
+    </p>
+
+    <div class="section">
+        <h2>Applicant Information</h2>
+
+        <div class="detail">
+            <span>Application ID</span>
+            <span>#{{ application.id }}</span>
+        </div>
+
+        <div class="detail">
+            <span>Member Name</span>
+            <span>{{ application.member_name }}</span>
+        </div>
+
+        <div class="detail">
+            <span>Loan Type</span>
+            <span>{{ application.get_loan_type_display }}</span>
+        </div>
+
+        <div class="detail">
+            <span>Requested Amount</span>
+            <span>{{ application.amount|floatformat:2 }} ETB</span>
+        </div>
+
+        <div class="detail">
+            <span>Loan Purpose</span>
+            <span>{{ application.purpose }}</span>
+        </div>
+
+        <div class="detail">
+            <span>Requested Term</span>
+            <span>{{ application.term }} months</span>
+        </div>
+
+        <div class="detail">
+            <span>Current Status</span>
+            <span>{{ application.status|title }}</span>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Eligibility Review</h2>
+
+        <div class="note">
+            Review the applicant's eligibility using the SACCO's
+            approved loan policies before making a decision.
+        </div>
+
+        <p>
+            Eligibility results will appear here once the
+            agreed eligibility checks are implemented.
+        </p>
+    </div>
+
+    <div class="section">
+        <h2>Record Your Decision</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {% if error %}
+            <p style="color: #dc3545; margin-bottom: 15px;">
+                {{ error }}
+            </p>
+            {% endif %}
+
+            <label for="approved_amount">
+                Approved Amount (ETB)
+            </label>
+
+            <input
+                type="number"
+                id="approved_amount"
+                name="approved_amount"
+                min="0.01"
+                max="{{ application.amount }}"
+                step="0.01"
+                placeholder="Enter approved amount"
+            >
+
+            <label for="decision_reason">
+                Decision Reason / Comments
+            </label>
+
+            <textarea
+                id="decision_reason"
+                name="decision_reason"
+                placeholder="Explain your decision..."
+                required
+            ></textarea>
+
+            <div class="buttons">
+
+                <button
+                    type="submit"
+                    name="decision"
+                    value="approved"
+                    class="approve">
+                    Approve Application
+                </button>
+
+                <button
+                    type="submit"
+                    name="decision"
+                    value="rejected"
+                    class="reject">
+                    Reject Application
+                </button>
+
+            </div>
+        </form>
+    </div>
+
+</div>
+
+</body>
+</html>
