@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Application Details | SACCO</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            color: #263445;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        h1 {
+            color: #17365d;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #687386;
+            margin-bottom: 30px;
+        }
+
+        .section {
+            margin-bottom: 28px;
+        }
+
+        h2 {
+            font-size: 18px;
+            color: #17365d;
+            margin-bottom: 18px;
+            border-bottom: 1px solid #e8edf2;
+            padding-bottom: 10px;
+        }
+
+        .detail {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 13px 0;
+            border-bottom: 1px solid #f0f2f5;
+        }
+
+        .detail span:first-child {
+            color: #687386;
+        }
+
+        .detail span:last-child {
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .status.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status.approved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status.rejected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status.active {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .status.overdue {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status.completed {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .decision-box {
+            background: #f4f6f9;
+            padding: 18px;
+            border-radius: 7px;
+            line-height: 1.7;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 15px;
+            background: #17365d;
+            color: white;
+            padding: 12px 22px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        @media (max-width: 550px) {
+            .detail {
+                flex-direction: column;
+                gap: 6px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Loan Application Details</h1>
+    <p class="subtitle">Review your submitted loan application information.</p>
+
+    <div class="section">
+        <h2>Application Information</h2>
+
+        <div class="detail">
+            <span>Application ID</span>
+            <span>#{{ application.id }}</span>
+        </div>
+
+        <div class="detail">
+            <span>Applicant Name</span>
+            <span>{{ application.member_name }}</span>
+        </div>
+
+        <div class="detail">
+            <span>Loan Type</span>
+            <span>{{ application.get_loan_type_display }}</span>
+        </div>
+
+        <div class="detail">
+            <span>Requested Amount</span>
+            <span>{{ application.amount|floatformat:2 }} ETB</span>
+        </div>
+
+        {% if application.approved_amount %}
+        <div class="detail">
+            <span>Approved Amount</span>
+            <span>{{ application.approved_amount|floatformat:2 }} ETB</span>
+        </div>
+        {% endif %}
+
+        <div class="detail">
+            <span>Loan Purpose</span>
+            <span>{{ application.purpose }}</span>
+        </div>
+
+        <div class="detail">
+            <span>Requested Repayment Term</span>
+            <span>{{ application.term }} months</span>
+        </div>
+
+        <div class="detail">
+            <span>Application Date</span>
+            <span>{{ application.application_date|date:"M d, Y" }}</span>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Application Status</h2>
+
+        <span class="status {{ application.status }}">
+            {{ application.status|title }}
+        </span>
+    </div>
+
+    <div class="section">
+        <h2>Officer's Decision</h2>
+
+        <div class="decision-box">
+            <p>
+                <strong>Decision:</strong>
+                {{ application.status|title }}
+            </p>
+
+            <p>
+                <strong>Decision Date:</strong>
+                {{ application.decision_date|default:"Not yet decided" }}
+            </p>
+
+            <p>
+                <strong>Decision Reason:</strong>
+                {{ application.decision_reason|default:"No decision recorded yet." }}
+            </p>
+        </div>
+    </div>
+
+    <a href="{% url 'loan_application_list' %}" class="back-btn">
+        Back to Applications
+    </a>
+
+</div>
+
+</body>
+</html>
