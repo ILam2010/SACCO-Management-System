@@ -1,0 +1,54 @@
+{% extends 'accounts/base.html' %}
+{% block title %}Account overview | Tederash SACCO{% endblock %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">Your secure workspace</span>
+    <h1>Good day, {{ request.user.get_full_name|default:request.user.username }}</h1>
+    <p>Manage your account access and see the services assigned to you.</p>
+  </div>
+  <span class="status-pill"><span class="status-dot"></span> Signed in</span>
+</section>
+
+<section class="dashboard-grid" aria-label="Account information">
+  <article class="info-card role-card">
+    <div class="card-icon card-icon-teal" aria-hidden="true">◎</div>
+    <span class="card-label">ACCESS PROFILE</span>
+    <h2>Your roles</h2>
+    <div class="role-list">
+      {% if request.user.is_superuser %}
+        <span class="role-chip">Administrator</span>
+      {% else %}
+        {% for group in request.user.groups.all %}<span class="role-chip">{{ group.name }}</span>{% empty %}<span class="muted-copy">No role assigned yet</span>{% endfor %}
+      {% endif %}
+    </div>
+    <p class="card-copy">Your role controls which SACCO tools and records you can access.</p>
+  </article>
+
+  <article class="info-card security-card">
+    <div class="card-icon card-icon-gold" aria-hidden="true">✓</div>
+    <span class="card-label">ACCOUNT SECURITY</span>
+    <h2>Protected access</h2>
+    <p class="card-copy">Your sign-in is managed by Django’s secure authentication system. Sign out when you finish using a shared device.</p>
+    <form method="post" action="{% url 'accounts:logout' %}">
+      {% csrf_token %}<button type="submit" class="button button-secondary">Sign out securely <span aria-hidden="true">→</span></button>
+    </form>
+  </article>
+</section>
+
+{% if request.user.is_superuser %}
+  <section class="admin-callout">
+    <div><span class="eyebrow eyebrow-light">Administrator tools</span><h2>Manage system access</h2><p>Create a user account and assign one of the approved SACCO roles.</p></div>
+    <a class="button button-light" href="{% url 'accounts:create_user' %}">Create user <span aria-hidden="true">→</span></a>
+  </section>
+{% else %}
+  {% for group in request.user.groups.all %}
+    {% if group.name == 'Administrator' %}
+      <section class="admin-callout">
+        <div><span class="eyebrow eyebrow-light">Administrator tools</span><h2>Manage system access</h2><p>Create a user account and assign one of the approved SACCO roles.</p></div>
+        <a class="button button-light" href="{% url 'accounts:create_user' %}">Create user <span aria-hidden="true">→</span></a>
+      </section>
+    {% endif %}
+  {% endfor %}
+{% endif %}
+{% endblock %}

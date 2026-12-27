@@ -1,0 +1,18 @@
+# Private local settings. This is where the real database password and Django
+# secret belong. Share .env.example instead of sharing .env.
+.env
+
+# Python bytecode generated when Python runs the project.
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local Python virtual environments (installed project dependencies).
+.venv/
+venv/
+env/
+
+# Local database or generated user-uploaded/collected files.
+db.sqlite3
+staticfiles/
+media/

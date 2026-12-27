@@ -1,0 +1,23 @@
+{% extends 'accounts/base.html' %}
+{% block title %}Create user | Tederash SACCO{% endblock %}
+{% block content %}
+<div class="narrow-shell">
+  <a class="back-link" href="{% url 'accounts:home' %}"><span aria-hidden="true">←</span> Back to overview</a>
+  <section class="form-panel user-form-panel">
+    <div class="form-heading">
+      <span class="eyebrow">Administrator tools</span>
+      <h1>Create a user account</h1>
+      <p>Add an authorized staff member or SACCO member and assign their access role.</p>
+    </div>
+    <div class="form-hint"><strong>Choose carefully.</strong> The selected role controls which protected features this user can access.</div>
+    <form method="post" class="stacked-form" novalidate>
+      {% csrf_token %}
+      {{ form.as_div }}
+      <div class="form-actions">
+        <a class="button button-quiet" href="{% url 'accounts:home' %}">Cancel</a>
+        <button type="submit" class="button button-primary">Create account <span aria-hidden="true">→</span></button>
+      </div>
+    </form>
+  </section>
+</div>
+{% endblock %}

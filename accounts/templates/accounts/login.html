@@ -1,0 +1,28 @@
+{% extends 'accounts/base.html' %}
+{% block title %}Sign in | Tederash SACCO{% endblock %}
+{% block content %}
+<section class="auth-layout" aria-labelledby="login-title">
+  <div class="welcome-panel">
+    <div class="welcome-orbit orbit-one"></div><div class="welcome-orbit orbit-two"></div>
+    <span class="eyebrow eyebrow-light">Your cooperative, connected</span>
+    <h1>Make your next step count.</h1>
+    <p>Securely access your Tederash SACCO account and the services available to your role.</p>
+    <div class="welcome-note"><span class="note-icon" aria-hidden="true">✦</span><span>Built around members, savings and shared progress.</span></div>
+  </div>
+  <div class="form-panel">
+    <div class="form-heading">
+      <span class="eyebrow">Member &amp; staff access</span>
+      <h2 id="login-title">Welcome back</h2>
+      <p>Enter your account details to continue.</p>
+    </div>
+    {% if form.errors %}<div class="form-alert" role="alert">Those details didn’t match an active account. Please try again.</div>{% endif %}
+    <form method="post" class="stacked-form" novalidate>
+      {% csrf_token %}
+      {{ form.as_div }}
+      <input type="hidden" name="next" value="{{ next }}">
+      <button type="submit" class="button button-primary button-wide">Sign in <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="form-footnote">Need access? Contact your SACCO administrator.</p>
+  </div>
+</section>
+{% endblock %}
