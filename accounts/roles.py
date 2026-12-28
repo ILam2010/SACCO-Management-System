@@ -10,15 +10,15 @@ from django.contrib.auth.views import redirect_to_login
 ADMINISTRATOR = "Administrator"
 ACCOUNTANT = "Accountant"
 LOAN_OFFICER = "Loan Officer"
-LOAN_COMMITTEE_MEMBER = "Loan Committee Member"
-SACCO_MEMBER = "SACCO Member"
+CASHIER = "Cashier"
+MEMBER = "Member"
 
 ROLE_NAMES = (
     ADMINISTRATOR,
     ACCOUNTANT,
     LOAN_OFFICER,
-    LOAN_COMMITTEE_MEMBER,
-    SACCO_MEMBER,
+    CASHIER,
+    MEMBER,
 )
 
 

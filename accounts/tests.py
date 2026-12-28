@@ -3,7 +3,7 @@ from django.contrib.auth.models import Group
 from django.test import TestCase
 from django.urls import reverse
 
-from .roles import ADMINISTRATOR, ACCOUNTANT, ROLE_NAMES, ensure_role_groups
+from .roles import ADMINISTRATOR, ACCOUNTANT, CASHIER, LOAN_OFFICER, MEMBER, ROLE_NAMES, ensure_role_groups
 
 
 class AuthenticationTests(TestCase):
@@ -58,7 +58,10 @@ class RoleAccessTests(TestCase):
         )
 
     def test_all_sacco_roles_are_provisioned_as_groups(self):
-        self.assertEqual(set(Group.objects.values_list("name", flat=True)), set(ROLE_NAMES))
+        self.assertEqual(
+            set(Group.objects.values_list("name", flat=True)),
+            {ADMINISTRATOR, ACCOUNTANT, LOAN_OFFICER, CASHIER, MEMBER},
+        )
 
     def test_only_administrators_can_create_accounts(self):
         url = reverse("accounts:create_user")
